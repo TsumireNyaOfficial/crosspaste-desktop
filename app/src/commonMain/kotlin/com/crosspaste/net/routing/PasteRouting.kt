@@ -237,7 +237,13 @@ private suspend fun handlePullSync(
     // ACK only after the paste is durable (or deliberately discarded by the
     // receiver's size/metadata policy). Cursor and operation accounting must
     // not advance for an actual ingest failure.
-    logger.debug { "sync handler ($appInstanceId) receive pasteData: $pasteData" }
+    // Metadata only: PasteData.toString() renders pasteCollection, i.e. the
+    // clipboard text/HTML/image bytes, and debug logs are written to
+    // crosspaste.log which users attach to bug reports.
+    logger.debug {
+        "sync handler ($appInstanceId) received paste id=${pasteData.id} " +
+            "type=${pasteData.pasteType} size=${pasteData.size}"
+    }
     appControl.completeReceiveOperation()
     successResponse(call)
 }
