@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "reviewedAt": "2026-12-12",
+  "reviewer": "privacy & compliance review (see COMPLIANCE.md)",
+  "scope": [
+    "app/src/commonMain, app/src/desktopMain and resources",
+    "core/src, shared/src, web/src",
+    "gradle/libs.versions.toml (direct dependencies)",
+    ".github/workflows and .github/scripts"
+  ],
+  "method": [
+    "static egress extraction compared against compliance/egress-allowlist.json",
+    "log-line review for clipboard-carrying objects reachable from a logger",
+    "secret-shape scan and gitleaks history scan",
+    "dependency POM license extraction with SPDX normalisation",
+    "GitHub Actions permission and trigger review"
+  ],
+  "findings": [
+    {
+      "id": "PRIV-001",
+      "severity": "high",
+      "status": "fixed",
+      "title": "Debug log interpolated the whole PasteData object",
+      "detail": "PasteData.toString() renders pasteCollection, i.e. the clipboard text, HTML, RTF or image bytes. Debug mode exists so users can attach crosspaste.log to a bug report, so clipboard plaintext reached a file users publish.",
+      "evidence": "app/src/commonMain/kotlin/com/crosspaste/net/routing/PasteRouting.kt:240",
+      "remediation": "Log only id, paste type and size; a regression gate now fails the build when a logger can reach a content-carrying object.",
+      "gate": "scripts/privacy/privacy_audit.py"
+    },
+    {
+      "id": "PRIV-002",
+      "severity": "medium",
+      "status": "mitigated",
+      "title": "URL preview is enabled by default and performs third-party egress",
+      "detail": "With enableUrlPreview on, copying a link fetches the URL's Open Graph metadata, then its favicon from the site, then from t1.gstatic.com — which discloses the copied host to Google. The behaviour is gated by a setting and now documented, but it is still on by default.",
+      "evidence": "app/src/commonMain/kotlin/com/crosspaste/image/AbstractFaviconLoader.kt:59-71, app/src/desktopMain/kotlin/com/crosspaste/config/DesktopAppConfig.kt:50",
+      "remediation": "Documented in PRIVACY.md §4 with the exact switch. Recommended follow-up: first-run consent, and off by default for new installs.",
+      "gate": "compliance/egress-allowlist.json"
+    },
+    {
+      "id": "PRIV-003",
+      "severity": "medium",
+      "status": "fixed",
+      "title": "No privacy policy, security policy or compliance documentation",
+      "detail": "The README claimed a privacy-first design but the repository had no PRIVACY.md, SECURITY.md or license inventory, so users had no verifiable statement and no disclosure channel for vulnerabilities.",
+      "evidence": "repository root",
+      "remediation": "Added PRIVACY.md, SECURITY.md, COMPLIANCE.md, THIRD_PARTY_NOTICES.md and this register.",
+      "gate": "scripts/privacy/check_markdown_links.py"
+    },
+    {
+      "id": "PRIV-004",
+      "severity": "medium",
+      "status": "fixed",
+      "title": "No automated gate against new network egress or log leakage",
+      "detail": "The build CI covered compilation, tests and packaging but nothing prevented a pull request from adding an endpoint that ships clipboard content, or from logging it.",
+      "evidence": ".github/workflows/ci.yml",
+      "remediation": "Added .github/workflows/privacy.yml running the egress allowlist check, the log-leak gate, the license gate, the Markdown link check and a gitleaks scan.",
+      "gate": ".github/workflows/privacy.yml"
+    },
+    {
+      "id": "COMP-001",
+      "severity": "medium",
+      "status": "fixed",
+      "title": "Third-party license obligations were unrecorded",
+      "detail": "90 direct dependencies are linked into an AGPL-3.0 work, including dual GPL-3.0/LGPL-3.0 (JNativeHook), LGPL-2.1/Apache-2.0 (JNA), EPL-1.0/LGPL-2.1 (Logback) and CC-BY-4.0 brand icons, with no notice file or attribution.",
+      "evidence": "gradle/libs.versions.toml",
+      "remediation": "Generated compliance/dependencies.json from published POMs, added a license gate and a generated THIRD_PARTY_NOTICES.md that records the CC-BY-4.0 attribution.",
+      "gate": "scripts/privacy/check_dependencies.py"
+    },
+    {
+      "id": "COMP-002",
+      "severity": "low",
+      "status": "fixed",
+      "title": "AGPL-3.0 distribution obligations were not stated",
+      "detail": "Binaries are distributed without a written statement of the corresponding-source obligation, the modification notice, or the offer of source for network use.",
+      "evidence": "README.md, build-release.yml",
+      "remediation": "Stated in COMPLIANCE.md §2, including the source offer for the portable/installer builds."
+    },
+    {
+      "id": "SEC-001",
+      "severity": "low",
+      "status": "fixed",
+      "title": "Main CI workflow ran with default token permissions",
+      "detail": "ci.yml declared no top-level permissions, so GITHUB_TOKEN inherited the repository default instead of least privilege.",
+      "evidence": ".github/workflows/ci.yml",
+      "remediation": "Added permissions: contents: read to ci.yml. The release workflows keep their broader permissions because they publish artifacts."
+    },
+    {
+      "id": "SEC-002",
+      "severity": "low",
+      "status": "open",
+      "title": "Remaining workflows do not declare least-privilege permissions",
+      "detail": "build-release.yml, claude-code-review.yml and issue-translator.yml still inherit the repository default token scope.",
+      "evidence": ".github/workflows/build-release.yml, .github/workflows/claude-code-review.yml, .github/workflows/issue-translator.yml",
+      "remediation": "Declare the narrowest permissions per workflow. Deferred here because the release workflow needs write scopes that cannot be validated without cutting a release."
+    },
+    {
+      "id": "SEC-003",
+      "severity": "info",
+      "status": "accepted",
+      "title": "Clipboard history is not encrypted at rest",
+      "detail": "The SQLite database and cached files are readable by any process running as the user; CrossPaste relies on OS full-disk encryption instead of a second scheme that would unlock automatically at login.",
+      "evidence": "app/src/desktopMain/kotlin/com/crosspaste/path",
+      "remediation": "Disclosed in PRIVACY.md §3.3 and SECURITY.md threat model."
+    },
+    {
+      "id": "SEC-004",
+      "severity": "info",
+      "status": "accepted",
+      "title": "Local API reachable from loopback",
+      "detail": "The CLI, Chrome extension and MCP clients reach the app over loopback, so any local process running as the user can use that surface.",
+      "evidence": "app/src/desktopMain/kotlin/com/crosspaste/cli/CliServer.kt",
+      "remediation": "Documented as a trust boundary in SECURITY.md; the server binds loopback only."
+    }
+  ],
+  "gates": [
+    {
+      "name": "privacy audit",
+      "command": "python3 scripts/privacy/privacy_audit.py",
+      "covers": ["PRIV-001", "PRIV-002", "PRIV-004"]
+    },
+    {
+      "name": "license gate",
+      "command": "python3 scripts/privacy/check_dependencies.py",
+      "covers": ["COMP-001"]
+    },
+    {
+      "name": "third-party notices freshness",
+      "command": "python3 scripts/privacy/render_notices.py --check",
+      "covers": ["COMP-001"]
+    },
+    {
+      "name": "markdown links",
+      "command": "python3 scripts/privacy/check_markdown_links.py",
+      "covers": ["PRIV-003"]
+    },
+    {
+      "name": "secret scan",
+      "command": "gitleaks detect --source .",
+      "covers": ["SEC-001"]
+    }
+  ]
+}

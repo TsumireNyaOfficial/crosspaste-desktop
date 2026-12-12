@@ -1,0 +1,139 @@
+{
+  "schema": 1,
+  "description": "Every host the shipped application may contact. scripts/privacy/privacy_audit.py fails the build when source code mentions a host that is absent here, so a new network egress cannot ship silently.",
+  "policy": "An entry is allowed only when the data it receives is listed, the trigger is a documented user action or a non-identifying metadata read, and a switch exists for anything that reveals clipboard content.",
+  "hosts": {
+    "oss.crosspaste.com": {
+      "purpose": "Release metadata and portable-zip update packages",
+      "data": "none (plain GET; no clipboard content, device id or telemetry)",
+      "trigger": "automatic update check every 2 hours; download only after the user accepts the update",
+      "gate": "config.autoDownloadUpdate for the download step",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/app/UpdateMetadataFetcher.kt"
+    },
+    "crosspaste.com": {
+      "purpose": "Update metadata fallback when the primary source is unreachable",
+      "data": "none (plain GET of /api/desktop.json)",
+      "trigger": "automatic, only after the primary source fails",
+      "gate": "same update-check path as oss.crosspaste.com",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/app/UpdateMetadataFetcher.kt"
+    },
+    "t1.gstatic.com": {
+      "purpose": "Favicon fallback for copied links",
+      "data": "the host name of a copied URL",
+      "trigger": "user copies a URL and URL preview is enabled",
+      "gate": "config.enableUrlPreview (Settings > Pasteboard)",
+      "tls": true,
+      "code": "app/src/commonMain/kotlin/com/crosspaste/image/AbstractFaviconLoader.kt"
+    },
+    "translate.googleapis.com": {
+      "purpose": "Bundled translate plugin",
+      "data": "the full text of the paste the user chooses to translate",
+      "trigger": "explicit per-item Translate action",
+      "gate": "plugin must be installed and invoked; never automatic",
+      "tls": true,
+      "code": "app/src/desktopMain/resources/plugins/translate/run.js"
+    },
+    "service.weibo.com": {
+      "purpose": "Share menu target",
+      "data": "the shared text, inside the URL the browser opens",
+      "trigger": "explicit Share action",
+      "gate": "opens the system browser; CrossPaste itself never posts",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/share/Weibo.kt"
+    },
+    "t.me": {
+      "purpose": "Share menu target",
+      "data": "the shared text, inside the URL the browser opens",
+      "trigger": "explicit Share action",
+      "gate": "opens the system browser",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/share/Telegram.kt"
+    },
+    "www.facebook.com": {
+      "purpose": "Share menu target",
+      "data": "the shared URL, inside the URL the browser opens",
+      "trigger": "explicit Share action",
+      "gate": "opens the system browser",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/share/Facebook.kt"
+    },
+    "www.linkedin.com": {
+      "purpose": "Share menu target",
+      "data": "the shared URL, inside the URL the browser opens",
+      "trigger": "explicit Share action",
+      "gate": "opens the system browser",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/share/LinkedIn.kt"
+    },
+    "www.reddit.com": {
+      "purpose": "Share menu target",
+      "data": "the shared title and URL, inside the URL the browser opens",
+      "trigger": "explicit Share action",
+      "gate": "opens the system browser",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/share/Reddit.kt"
+    },
+    "x.com": {
+      "purpose": "Share menu target",
+      "data": "the shared text, inside the URL the browser opens",
+      "trigger": "explicit Share action",
+      "gate": "opens the system browser",
+      "tls": true,
+      "code": "app/src/desktopMain/kotlin/com/crosspaste/share/X.kt"
+    }
+  },
+  "dynamicHosts": [
+    {
+      "pattern": "https://{host of the copied URL}/favicon.ico",
+      "purpose": "Favicon for a copied link, fetched from the site itself",
+      "data": "the request itself reveals that this device holds a link to that host",
+      "gate": "config.enableUrlPreview",
+      "code": "app/src/commonMain/kotlin/com/crosspaste/image/AbstractFaviconLoader.kt"
+    },
+    {
+      "pattern": "the copied URL itself (Open Graph preview)",
+      "purpose": "Link preview card",
+      "data": "a request to the site the user just copied",
+      "gate": "config.enableUrlPreview",
+      "code": "app/src/commonMain/kotlin/com/crosspaste/rendering/OpenGraphService.kt"
+    },
+    {
+      "pattern": "https://{paired device address}:{port}/...",
+      "purpose": "LAN clipboard sync",
+      "data": "clipboard content, end-to-end encrypted",
+      "gate": "device pairing",
+      "code": "app/src/commonMain/kotlin/com/crosspaste/net"
+    }
+  ],
+  "documentationOnly": {
+    "github.com": "changelog / issue / guide links and the sample guide paste; the app never fetches it during normal operation",
+    "gist.github.com": "keyboard-shortcut reference in UI copy",
+    "developer.chrome.com": "native-messaging documentation cited in code comments",
+    "learn.microsoft.com": "Windows API documentation cited in code comments",
+    "stackoverflow.com": "background reading cited in code comments",
+    "mail.gnome.org": "GNOME bug reference cited in code comments",
+    "groups.google.com": "Chromium design-doc reference cited in code comments",
+    "sun.com": "legacy Clipboard API reference cited in code comments",
+    "www.apple.com": "macOS documentation reference cited in code comments",
+    "www.crockford.com": "base32 specification reference cited in code comments",
+    "flatpak.github.io": "Flatpak portal documentation cited in code comments",
+    "crosspaste.com": "home / changelog links opened by the user plus the update-metadata fallback listed above",
+    "example.com": "placeholder in tests and samples",
+    "example.test": "placeholder in tests",
+    "crosspaste.test": "placeholder in tests",
+    "github.test": "placeholder in tests",
+    "localhost": "loopback only"
+  },
+  "scan": {
+    "roots": [
+      "app/src/commonMain",
+      "app/src/desktopMain",
+      "core/src/commonMain",
+      "shared/src/commonMain",
+      "web/src"
+    ],
+    "extensions": [".kt", ".kts", ".js", ".ts", ".json", ".ps1", ".py", ".properties"]
+  }
+}

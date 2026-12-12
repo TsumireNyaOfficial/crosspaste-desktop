@@ -1,0 +1,1300 @@
+{
+  "schema": 1,
+  "generatedBy": "scripts/privacy/collect_dependencies.py",
+  "catalog": "gradle/libs.versions.toml",
+  "counts": {
+    "total": 90,
+    "resolved": 90,
+    "unresolved": 0
+  },
+  "dependencies": [
+    {
+      "alias": "sqldelight-coroutines-extensions",
+      "module": "app.cash.sqldelight:coroutines-extensions",
+      "version": "2.4.1",
+      "versionRef": "sqldelight",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "sqlite-native-driver",
+      "module": "app.cash.sqldelight:native-driver",
+      "version": "2.4.1",
+      "versionRef": "sqldelight",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "sqlite-driver",
+      "module": "app.cash.sqldelight:sqlite-driver",
+      "version": "2.4.1",
+      "versionRef": "sqldelight",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "turbine",
+      "module": "app.cash.turbine:turbine",
+      "version": "1.2.1",
+      "versionRef": "turbine",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlinx-uuid",
+      "module": "app.softwork:kotlinx-uuid-core",
+      "version": "0.1.7",
+      "versionRef": "kotlinx-uuid",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "logback-classic",
+      "module": "ch.qos.logback:logback-classic",
+      "version": "1.6.8",
+      "versionRef": "logback",
+      "licenses": [
+        {
+          "name": "EPL-1.0",
+          "url": "https://www.eclipse.org/legal/epl-v10.html",
+          "spdx": "EPL-1.0"
+        },
+        {
+          "name": "LGPL-2.1-only",
+          "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1.html",
+          "spdx": "LGPL-2.1-or-later"
+        }
+      ],
+      "note": "Dual-licensed under the Eclipse Public License 1.0 or the LGPL 2.1.",
+      "source": "curated"
+    },
+    {
+      "alias": "awesome-brans",
+      "module": "com.composables:icons-font-awesome-brands-cmp",
+      "version": "2.2.1",
+      "versionRef": "awesome-brans",
+      "licenses": [
+        {
+          "name": "CC-BY-4.0",
+          "url": "https://fontawesome.com/license/free",
+          "spdx": "CC-BY-4.0"
+        }
+      ],
+      "note": "Bundles Font Awesome Free brand icons; icons are CC BY 4.0, generator code is MIT.",
+      "source": "curated"
+    },
+    {
+      "alias": "icons-material-symbols-rounded",
+      "module": "com.composables:icons-material-symbols-rounded-cmp",
+      "version": "2.2.1",
+      "versionRef": "icons-material-symbols",
+      "licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://github.com/composablehorizons/composeicons/blob/main/LICENSE",
+          "spdx": "MIT"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "icons-material-symbols-rounded-filled",
+      "module": "com.composables:icons-material-symbols-rounded-filled-cmp",
+      "version": "2.2.1",
+      "versionRef": "icons-material-symbols",
+      "licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://github.com/composablehorizons/composeicons/blob/main/LICENSE",
+          "spdx": "MIT"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "metadata-extractor",
+      "module": "com.drewnoakes:metadata-extractor",
+      "version": "2.22.0",
+      "versionRef": "metadata-extractor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ksoup",
+      "module": "com.fleeksoft.ksoup:ksoup",
+      "version": "0.2.6",
+      "versionRef": "ksoup",
+      "licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://opensource.org/license/MIT",
+          "spdx": "MIT"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "clikt",
+      "module": "com.github.ajalt.clikt:clikt",
+      "version": "5.2.1",
+      "versionRef": "clikt",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "caffeine",
+      "module": "com.github.ben-manes.caffeine:caffeine",
+      "version": "3.3.1",
+      "versionRef": "caffeine",
+      "licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "dbus-java-core",
+      "module": "com.github.hypfvieh:dbus-java-core",
+      "version": "5.2.2",
+      "versionRef": "dbus-java",
+      "licenses": [
+        {
+          "name": "MIT",
+          "url": "https://github.com/hypfvieh/dbus-java/blob/master/LICENSE",
+          "spdx": "MIT"
+        }
+      ],
+      "note": "Module POM declares no <licenses>; upstream LICENSE is MIT.",
+      "source": "curated"
+    },
+    {
+      "alias": "dbus-java-transport-native-unixsocket",
+      "module": "com.github.hypfvieh:dbus-java-transport-native-unixsocket",
+      "version": "5.2.2",
+      "versionRef": "dbus-java",
+      "licenses": [
+        {
+          "name": "MIT",
+          "url": "https://github.com/hypfvieh/dbus-java/blob/master/LICENSE",
+          "spdx": "MIT"
+        }
+      ],
+      "note": "Module POM declares no <licenses>; upstream LICENSE is MIT.",
+      "source": "curated"
+    },
+    {
+      "alias": "jnativehook",
+      "module": "com.github.kwhat:jnativehook",
+      "version": "2.2.2",
+      "versionRef": "jnativehook",
+      "licenses": [
+        {
+          "name": "GNU General Public License (GPL), Version 3.0",
+          "url": "https://www.gnu.org/licenses/gpl-3.0.txt",
+          "spdx": "GPL-3.0-only"
+        },
+        {
+          "name": "GNU Lesser General Public License (LGPL), Version 3.0",
+          "url": "https://www.gnu.org/licenses/lgpl-3.0.txt",
+          "spdx": "LGPL-3.0-or-later"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "webp-imageio",
+      "module": "com.github.usefulness:webp-imageio",
+      "version": "0.11.0",
+      "versionRef": "webp-imageio",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://github.com/usefulness/webp-imageio/blob/master/LICENSE",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "zxing-core",
+      "module": "com.google.zxing:core",
+      "version": "3.5.4",
+      "versionRef": "zxing",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://github.com/zxing/zxing/blob/master/LICENSE",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "note": "Module POM declares no <licenses>; upstream LICENSE is Apache-2.0.",
+      "source": "curated"
+    },
+    {
+      "alias": "ph-css",
+      "module": "com.helger:ph-css",
+      "version": "8.4.1",
+      "versionRef": "ph-css",
+      "licenses": [
+        {
+          "name": "Apache 2",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "icu4j",
+      "module": "com.ibm.icu:icu4j",
+      "version": "79.1",
+      "versionRef": "icu4j",
+      "licenses": [
+        {
+          "name": "Unicode-3.0",
+          "url": "https://raw.githubusercontent.com/unicode-org/icu/maint/maint-79/LICENSE",
+          "spdx": "Unicode-3.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "richeditor",
+      "module": "com.mohamedrejeb.richeditor:richeditor-compose",
+      "version": "1.2.1",
+      "versionRef": "richeditor",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://opensource.org/licenses/Apache-2.0",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "okio",
+      "module": "com.squareup.okio:okio",
+      "version": "3.18.2",
+      "versionRef": "okio",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "imageio-core",
+      "module": "com.twelvemonkeys.imageio:imageio-core",
+      "version": "3.15.3",
+      "versionRef": "imageio",
+      "licenses": [
+        {
+          "name": "BSD-3-Clause",
+          "url": "https://github.com/haraldk/TwelveMonkeys/blob/master/LICENSE",
+          "spdx": "BSD-3-Clause"
+        }
+      ],
+      "note": "License lives in the TwelveMonkeys parent POM, not the module POM.",
+      "source": "curated"
+    },
+    {
+      "alias": "imageio-jpeg",
+      "module": "com.twelvemonkeys.imageio:imageio-jpeg",
+      "version": "3.15.3",
+      "versionRef": "imageio",
+      "licenses": [
+        {
+          "name": "BSD-3-Clause",
+          "url": "https://github.com/haraldk/TwelveMonkeys/blob/master/LICENSE",
+          "spdx": "BSD-3-Clause"
+        }
+      ],
+      "note": "License lives in the TwelveMonkeys parent POM, not the module POM.",
+      "source": "curated"
+    },
+    {
+      "alias": "compose-shimmer",
+      "module": "com.valentinilk.shimmer:compose-shimmer",
+      "version": "1.5.0",
+      "versionRef": "compose-shimmer",
+      "licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "hikaricp",
+      "module": "com.zaxxer:HikariCP",
+      "version": "7.1.0",
+      "versionRef": "hikaricp",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "conveyor-control",
+      "module": "dev.hydraulic.conveyor:conveyor-control",
+      "version": "1.1",
+      "versionRef": "conveyor-control",
+      "licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "native-tray",
+      "module": "dev.nucleusframework:nucleus.tray",
+      "version": "3.0.2",
+      "versionRef": "native-tray",
+      "licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://opensource.org/licenses/MIT",
+          "spdx": "MIT"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "cryptography-core",
+      "module": "dev.whyoleg.cryptography:cryptography-core",
+      "version": "0.6.0",
+      "versionRef": "cryptography",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "cryptography-provider-jdk",
+      "module": "dev.whyoleg.cryptography:cryptography-provider-jdk",
+      "version": "0.6.0",
+      "versionRef": "cryptography",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "cryptography-provider-openssl3-prebuilt",
+      "module": "dev.whyoleg.cryptography:cryptography-provider-openssl3-prebuilt",
+      "version": "0.6.0",
+      "versionRef": "cryptography",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "cryptography-provider-webcrypto",
+      "module": "dev.whyoleg.cryptography:cryptography-provider-webcrypto",
+      "version": "0.6.0",
+      "versionRef": "cryptography",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "coil-compose",
+      "module": "io.coil-kt.coil3:coil-compose",
+      "version": "3.6.3",
+      "versionRef": "coil",
+      "licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "coil-svg",
+      "module": "io.coil-kt.coil3:coil-svg",
+      "version": "3.6.3",
+      "versionRef": "coil",
+      "licenses": [
+        {
+          "name": "The Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlin-logging",
+      "module": "io.github.oshai:kotlin-logging",
+      "version": "8.0.6",
+      "versionRef": "kotlin-logging",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "filekit",
+      "module": "io.github.vinceglb:filekit-dialogs",
+      "version": "0.17.1",
+      "versionRef": "filekit",
+      "licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://github.com/vinceglb/FileKit/blob/main/LICENSE",
+          "spdx": "MIT"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "semver",
+      "module": "io.github.z4kn4fein:semver",
+      "version": "3.1.0",
+      "versionRef": "semver",
+      "licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://raw.githubusercontent.com/z4kn4fein/kotlin-semver/main/LICENSE",
+          "spdx": "MIT"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "koin-compose",
+      "module": "io.insert-koin:koin-compose",
+      "version": "4.2.2",
+      "versionRef": "koin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "koin-viewmodel",
+      "module": "io.insert-koin:koin-compose-viewmodel",
+      "version": "4.2.2",
+      "versionRef": "koin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "koin-core",
+      "module": "io.insert-koin:koin-core",
+      "version": "4.2.2",
+      "versionRef": "koin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "koin-test",
+      "module": "io.insert-koin:koin-test",
+      "version": "4.2.2",
+      "versionRef": "koin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-client-cio",
+      "module": "io.ktor:ktor-client-cio",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-client-content-negotiation",
+      "module": "io.ktor:ktor-client-content-negotiation",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-client-core",
+      "module": "io.ktor:ktor-client-core",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-client-logging",
+      "module": "io.ktor:ktor-client-logging",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-client-mock",
+      "module": "io.ktor:ktor-client-mock",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-client-okhttp",
+      "module": "io.ktor:ktor-client-okhttp",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-client-websockets",
+      "module": "io.ktor:ktor-client-websockets",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-io",
+      "module": "io.ktor:ktor-io",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-network",
+      "module": "io.ktor:ktor-network",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-serialization-kotlinx-json",
+      "module": "io.ktor:ktor-serialization-kotlinx-json",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-server-cio",
+      "module": "io.ktor:ktor-server-cio",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-server-compression",
+      "module": "io.ktor:ktor-server-compression",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-server-content-negotiation",
+      "module": "io.ktor:ktor-server-content-negotiation",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-server-core",
+      "module": "io.ktor:ktor-server-core",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-server-status-pages",
+      "module": "io.ktor:ktor-server-status-pages",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-server-test-host",
+      "module": "io.ktor:ktor-server-test-host",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "ktor-server-websockets",
+      "module": "io.ktor:ktor-server-websockets",
+      "version": "3.6.2",
+      "versionRef": "ktor",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "io-mockk",
+      "module": "io.mockk:mockk",
+      "version": "1.14.13",
+      "versionRef": "mockk",
+      "licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "mcp-server",
+      "module": "io.modelcontextprotocol:kotlin-sdk-server",
+      "version": "0.16.0",
+      "versionRef": "mcp-kotlin-sdk",
+      "licenses": [
+        {
+          "name": "MIT License",
+          "url": "https://github.com/modelcontextprotocol/kotlin-sdk/blob/main/LICENSE",
+          "spdx": "MIT"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "jna",
+      "module": "net.java.dev.jna:jna",
+      "version": "5.19.1",
+      "versionRef": "jna",
+      "licenses": [
+        {
+          "name": "LGPL-2.1-or-later",
+          "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1",
+          "spdx": "LGPL-2.1-or-later"
+        },
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "jna-platform",
+      "module": "net.java.dev.jna:jna-platform",
+      "version": "5.19.1",
+      "versionRef": "jna",
+      "licenses": [
+        {
+          "name": "LGPL-2.1-or-later",
+          "url": "https://www.gnu.org/licenses/old-licenses/lgpl-2.1",
+          "spdx": "LGPL-2.1-or-later"
+        },
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "tesseract-platform",
+      "module": "org.bytedeco:tesseract-platform",
+      "version": "5.5.1-1.5.12",
+      "versionRef": "tesseract-platform",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://github.com/bytedeco/javacpp-presets",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "note": "JavaCPP preset; additionally bundles Tesseract (Apache-2.0) and Leptonica (BSD-2-Clause) natives.",
+      "source": "curated"
+    },
+    {
+      "alias": "lifecycle-common",
+      "module": "org.jetbrains.androidx.lifecycle:lifecycle-common",
+      "version": "2.11.0",
+      "versionRef": "lifecycle",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "lifecycle-runtime",
+      "module": "org.jetbrains.androidx.lifecycle:lifecycle-runtime",
+      "version": "2.11.0",
+      "versionRef": "lifecycle",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "lifecycle-runtime-compose",
+      "module": "org.jetbrains.androidx.lifecycle:lifecycle-runtime-compose",
+      "version": "2.11.0",
+      "versionRef": "lifecycle",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "lifecycle-viewmodel",
+      "module": "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose",
+      "version": "2.11.0",
+      "versionRef": "lifecycle",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "lifecycle-viewmodel-compose",
+      "module": "org.jetbrains.androidx.lifecycle:lifecycle-viewmodel-compose",
+      "version": "2.11.0",
+      "versionRef": "lifecycle",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "navigation-compose",
+      "module": "org.jetbrains.androidx.navigation:navigation-compose",
+      "version": "2.10.0",
+      "versionRef": "navigation",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-components-resources",
+      "module": "org.jetbrains.compose.components:components-resources",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-components-uiToolingPreview",
+      "module": "org.jetbrains.compose.components:components-ui-tooling-preview",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-desktop-linux-arm64",
+      "module": "org.jetbrains.compose.desktop:desktop-jvm-linux-arm64",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-desktop-linux-x64",
+      "module": "org.jetbrains.compose.desktop:desktop-jvm-linux-x64",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-desktop-macos-arm64",
+      "module": "org.jetbrains.compose.desktop:desktop-jvm-macos-arm64",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-desktop-macos-x64",
+      "module": "org.jetbrains.compose.desktop:desktop-jvm-macos-x64",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-desktop-windows-x64",
+      "module": "org.jetbrains.compose.desktop:desktop-jvm-windows-x64",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-foundation",
+      "module": "org.jetbrains.compose.foundation:foundation",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-material3",
+      "module": "org.jetbrains.compose.material3:material3",
+      "version": "1.13.0",
+      "versionRef": "material3",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "material-desktop",
+      "module": "org.jetbrains.compose.material:material-desktop",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-runtime",
+      "module": "org.jetbrains.compose.runtime:runtime",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "compose-ui",
+      "module": "org.jetbrains.compose.ui:ui",
+      "version": "1.13.0",
+      "versionRef": "compose-plugin",
+      "licenses": [
+        {
+          "name": "The Apache Software License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlin-test",
+      "module": "org.jetbrains.kotlin:kotlin-test",
+      "version": "2.4.21",
+      "versionRef": "kotlin",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "atomicfu-lib",
+      "module": "org.jetbrains.kotlinx:atomicfu",
+      "version": "0.33.0",
+      "versionRef": "atomicfu",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlinx-coroutines-core",
+      "module": "org.jetbrains.kotlinx:kotlinx-coroutines-core",
+      "version": "1.11.0",
+      "versionRef": "kotlinx-coroutines",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlinx-coroutines-swing",
+      "module": "org.jetbrains.kotlinx:kotlinx-coroutines-swing",
+      "version": "1.11.0",
+      "versionRef": "kotlinx-coroutines",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlinx-coroutines-test",
+      "module": "org.jetbrains.kotlinx:kotlinx-coroutines-test",
+      "version": "1.11.0",
+      "versionRef": "kotlinx-coroutines",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlinx-datetime",
+      "module": "org.jetbrains.kotlinx:kotlinx-datetime",
+      "version": "0.8.0-0.6.x-compat",
+      "versionRef": "kotlinx-datetime",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "kotlinx-serialization-json",
+      "module": "org.jetbrains.kotlinx:kotlinx-serialization-json",
+      "version": "1.12.0",
+      "versionRef": "kotlinx-serialization",
+      "licenses": [
+        {
+          "name": "Apache-2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "jmdns",
+      "module": "org.jmdns:jmdns",
+      "version": "3.6.5",
+      "versionRef": "jmdns",
+      "licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "https://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    },
+    {
+      "alias": "yaml",
+      "module": "org.yaml:snakeyaml",
+      "version": "2.7",
+      "versionRef": "yaml",
+      "licenses": [
+        {
+          "name": "Apache License, Version 2.0",
+          "url": "http://www.apache.org/licenses/LICENSE-2.0.txt",
+          "spdx": "Apache-2.0"
+        }
+      ],
+      "source": "pom"
+    }
+  ]
+}
