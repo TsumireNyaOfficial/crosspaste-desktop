@@ -1,0 +1,99 @@
+name: Privacy & Compliance
+
+# Independent of the build CI on purpose: these checks are language-agnostic,
+# take under a minute, and must be green before a build is even worth starting.
+# Every job is read-only and needs no secrets, so the workflow also runs on
+# forks without extra setup.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: privacy-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Privacy audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Show Python version
+        run: python3 --version
+
+      # Fails when shipped code mentions a host that is not declared in
+      # compliance/egress-allowlist.json, when a logger can reach clipboard
+      # content, or when credential material appears in the tree.
+      - name: Network egress, log leakage and credential scan
+        run: python3 scripts/privacy/privacy_audit.py --summary "$GITHUB_STEP_SUMMARY"
+
+      # Fails when a version-catalog alias has no license entry (a new
+      # dependency was added without recording its terms) or when a license is
+      # outside compliance/license-policy.json.
+      - name: Dependency license gate
+        run: python3 scripts/privacy/check_dependencies.py --summary "$GITHUB_STEP_SUMMARY"
+
+      # THIRD_PARTY_NOTICES.md is generated, so it must be regenerated whenever
+      # the inventory changes.
+      - name: Third-party notices are current
+        run: python3 scripts/privacy/render_notices.py --check
+
+      # Relative links and anchors in Markdown must resolve; external links are
+      # intentionally not fetched here.
+      - name: Markdown link check
+        run: python3 scripts/privacy/check_markdown_links.py
+
+  secret-scan:
+    name: Secret scan
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GITLEAKS_VERSION: 8.30.1
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      # The gitleaks binary rather than gitleaks-action: the action requires a
+      # commercial licence for organisation-owned repositories, the binary under
+      # its MIT licence does not.
+      - name: Install gitleaks
+        run: |
+          set -euo pipefail
+          curl -sSfL -o gitleaks.tar.gz \
+            "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
+          tar -xzf gitleaks.tar.gz gitleaks
+          ./gitleaks version
+
+      - name: Scan history for secrets
+        run: ./gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --exit-code 1
+
+  gate:
+    name: Privacy checks
+    needs: [ audit, secret-scan ]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Verify results
+        run: |
+          audit="${{ needs.audit.result }}"
+          secrets="${{ needs.secret-scan.result }}"
+          echo "audit: $audit"
+          echo "secret-scan: $secrets"
+          for result in "$audit" "$secrets"; do
+            if [[ "$result" == "failure" || "$result" == "cancelled" ]]; then
+              echo "Privacy checks failed"
+              exit 1
+            fi
+          done
+          echo "Privacy checks passed"

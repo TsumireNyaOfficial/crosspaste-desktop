@@ -1,0 +1,23 @@
+# gitleaks configuration for CrossPaste.
+#
+# Extends the upstream default rule set and narrows it only where repository
+# content legitimately resembles a credential: documentation that shows the
+# *shape* of a token, the generated license inventory, and the public signing
+# material referenced by the packaging configuration.
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Repository paths that cannot contain live credentials"
+paths = [
+  '''doc/.*\.md$''',
+  '''.*\.gitignore$''',
+  '''compliance/dependencies\.json$''',
+  '''PRIVACY\.md$''',
+  '''SECURITY\.md$''',
+]
+regexes = [
+  # Public file names of the release signing material, as referenced by
+  # conveyor.conf; the material itself is never committed.
+  '''crosspaste\.(jks|p12|pem)''',
+]

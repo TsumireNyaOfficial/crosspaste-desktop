@@ -1,0 +1,28 @@
+# Line endings are pinned where a tool compares bytes or parses shebangs:
+# CI regenerates THIRD_PARTY_NOTICES.md and compares it byte for byte, and the
+# Python gates in scripts/privacy must stay executable on Linux.
+*.md    text eol=lf
+*.py    text eol=lf
+*.sh    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.json  text eol=lf
+*.toml  text eol=lf
+*.kts   text eol=lf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# Binary assets: never diff or convert.
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.webp  binary
+*.gif   binary
+*.ico   binary
+*.jar   binary
+*.zip   binary
+*.so    binary
+*.dylib binary
+*.dll   binary
+*.exe   binary

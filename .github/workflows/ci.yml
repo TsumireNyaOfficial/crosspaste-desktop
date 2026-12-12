@@ -12,6 +12,11 @@ concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress: true
 
+# Least privilege: every job here only reads the repository. Declaring it keeps
+# GITHUB_TOKEN from inheriting the repository default, which is broader.
+permissions:
+  contents: read
+
 jobs:
   changes:
     runs-on: ubuntu-latest
