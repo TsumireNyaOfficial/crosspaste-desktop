@@ -69,6 +69,25 @@
 - **🌍 Chrome Extension**: Manage local clipboard history right in the browser — use the native apps for cross-device sync.
 - **⌨️ Command-Line**: Copy, paste, and search your history from the terminal and scripts. See the [CLI guide](doc/en/CLI.md).
 
+## 🔐 Privacy & compliance
+
+CrossPaste is local-first. There is no account, no cloud backend, and no telemetry: clipboard history stays
+on your device and syncs only to devices you explicitly paired, end-to-end encrypted over the LAN.
+
+- **[Privacy policy](PRIVACY.md)** — what is stored, every host the app may contact, when it fires, and the
+  switch that turns it off.
+- **[Security policy](SECURITY.md)** — threat model, private vulnerability reporting, hardening checklist.
+- **[Compliance](COMPLIANCE.md)** — AGPL-3.0 distribution obligations, the 90-dependency license inventory,
+  GDPR/PIPL mapping, and the audit findings register.
+- **[Third-party notices](THIRD_PARTY_NOTICES.md)** — generated from the dependency inventory, including the
+  CC-BY-4.0 attribution the bundled icon set requires.
+
+These are not prose promises. [`privacy.yml`](.github/workflows/privacy.yml) enforces them on every push:
+an undeclared network host, a log line that can reach clipboard content, a dependency without a license
+entry, or a stale notice file all fail the build.
+
+中文版：[隐私说明](doc/zh/Privacy.md) · [合规说明](doc/zh/Compliance.md)。
+
 ## 🏗 Getting Started with Development
 
 1. clone the repository
