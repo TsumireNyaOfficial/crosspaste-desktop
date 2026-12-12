@@ -75,7 +75,17 @@ jobs:
           ./gitleaks version
 
       - name: Scan history for secrets
-        run: ./gitleaks detect --source . --config .gitleaks.toml --redact --no-banner --exit-code 1
+        run: |
+          set +e
+          ./gitleaks detect --source . --config .gitleaks.toml --redact --no-banner \
+            --exit-code 1 --report-format json --report-path gitleaks.json
+          status=$?
+          if [[ $status -ne 0 && -s gitleaks.json ]]; then
+            # Surface rule, file and line as workflow annotations: the redacted
+            # table gitleaks prints is not enough to act on in a CI log.
+            jq -r '.[] | "::error file=\(.File),line=\(.StartLine)::\(.RuleID) matched a secret-shaped value"' gitleaks.json
+          fi
+          exit $status
 
   gate:
     name: Privacy checks

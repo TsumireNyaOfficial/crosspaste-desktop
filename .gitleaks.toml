@@ -2,22 +2,29 @@
 #
 # Extends the upstream default rule set and narrows it only where repository
 # content legitimately resembles a credential: documentation that shows the
-# *shape* of a token, the generated license inventory, and the public signing
-# material referenced by the packaging configuration.
+# *shape* of a token, the generated license inventory, and the public signing key
+# the Chrome extension pins its ID with.
 [extend]
 useDefault = true
 
 [allowlist]
-description = "Repository paths that cannot contain live credentials"
+description = "Public material and generated files that cannot contain live credentials"
 paths = [
   '''doc/.*\.md$''',
   '''.*\.gitignore$''',
   '''compliance/dependencies\.json$''',
   '''PRIVACY\.md$''',
   '''SECURITY\.md$''',
+  '''COMPLIANCE\.md$''',
 ]
+# `regexes` are matched against the *secret*, not the line, so these patterns
+# describe the value itself.
 regexes = [
-  # Public file names of the release signing material, as referenced by
+  # MV3 `key`: a 2048-bit RSA PUBLIC key in DER/base64 that fixes the extension
+  # ID, because the native-messaging host allow-list is bound to it. It ships
+  # inside every installed copy of the extension and is not a credential.
+  '''MIIB[A-Za-z0-9+/=]{200,}''',
+  # Public file names of the release signing material referenced by
   # conveyor.conf; the material itself is never committed.
   '''crosspaste\.(jks|p12|pem)''',
 ]
